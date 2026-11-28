@@ -2,7 +2,7 @@
 
 Arkansas Automated tests and fixes how Arkansas home service businesses answer, follow up and get reviewed.
 All prices public. No sales call required to read the price sheet.
-Last updated: 2026-11-16.
+Last updated: 2026-11-28.
 
 ## Step 1. Phone Test
 
@@ -24,12 +24,6 @@ Last updated: 2026-11-16.
 - Term: month to month. No contract.
 - Page: https://arkansasautomated.com/services/front-door-monthly
 
-## Step 4. Ads
-
-- Price: $3,000 a month flat. Ad spend is separate and paid by the client into their own accounts. 0% markup.
-- Condition: only for shops that score 80 or higher on the Phone Test.
-- Page: https://arkansasautomated.com/marketing
-
 ## Add-on. Dead Estimate Revival
 
 - Price: $750 plus 15% of recovered gross on jobs it books
@@ -38,7 +32,7 @@ Last updated: 2026-11-16.
 
 ## Retired
 
-Answering plans, AI front desk, booking software and custom builds are no longer sold. Existing customers keep their current plans.
+Answering plans, AI front desk, booking software, custom builds and Ads management are no longer sold. Existing customers keep their current plans.
 
 ## Contact
 
