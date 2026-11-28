@@ -40,16 +40,14 @@ test('one price sheet: services, homepage, pricing.md and llms.txt agree', () =>
   const services = text(page('services'));
   const pricing = read('public/pricing.md');
   const llms = read('public/llms.txt');
-  for (const price of ['From $1,500 one-time', 'From $497/mo', '$3,000/mo flat', '$750 + 15% of recovered gross']) {
+  for (const price of ['From $1,500 one-time', 'From $497/mo', '$750 + 15% of recovered gross']) {
     assert.ok(home.includes(price), `home ${price}`);
     assert.ok(services.includes(price), `services ${price}`);
   }
   for (const doc of [pricing, llms]) {
     assert.match(doc, /from \$1,500 one time/i);
     assert.match(doc, /from \$497 a month/i);
-    assert.match(doc, /\$3,000 a month/);
   }
-  assert.match(pricing, /80 or higher/);
 });
 
 test('retired offers are not sold anywhere in the built site', () => {
@@ -57,8 +55,9 @@ test('retired offers are not sold anywhere in the built site', () => {
     const t = text(read(file));
     assert.doesNotMatch(t, /\$129|\$299|\$499|After-Hours Answering|AI Front Desk|Front Desk Audit|booking software from/i, file);
     assert.doesNotMatch(t, /workshop/i, file);
+    assert.doesNotMatch(t, /\$3,000|ads plan/i, `${file}: Ads offer retired 2026-11-28`);
   }
-  for (const file of ['public/llms.txt', 'public/pricing.md']) assert.doesNotMatch(read(file), /\$129|\$299|\$499|workshop/i, file);
+  for (const file of ['public/llms.txt', 'public/pricing.md']) assert.doesNotMatch(read(file), /\$129|\$299|\$499|workshop|\$3,000|\/marketing/i, file);
 });
 
 test('rendered text has no em or en dashes', () => {
@@ -69,7 +68,7 @@ test('rendered text has no em or en dashes', () => {
 });
 
 test('core routes exist and the nav points at the Phone Test', () => {
-  for (const p of ['phone-test', 'phone-test/thanks', 'services', 'services/front-door-setup', 'services/front-door-monthly', 'services/ads', 'services/estimate-revival', 'locations', 'locations/fort-smith', 'for', 'for/roofers', 'about', 'contact']) {
+  for (const p of ['phone-test', 'phone-test/thanks', 'services', 'services/front-door-setup', 'services/front-door-monthly', 'services/estimate-revival', 'locations', 'locations/fort-smith', 'for', 'for/roofers', 'about', 'contact']) {
     assert.ok(existsSync(new URL(`dist/${p}/index.html`, root)), p);
   }
   const nav = page('');
@@ -86,6 +85,7 @@ test('every retired URL redirects to a page that exists, in one hop', () => {
     '/services/missed-call-text-back', '/services/after-hours-answering', '/services/ai-front-desk', '/services/operations-audit',
     '/services/workflow-automation', '/services/automation-retainer', '/services/phone-test', '/locations/little-rock', '/for/dentists',
     '/fix/double-entry', '/learn/what-is-an-ai-receptionist', '/missed-call-calculator',
+    '/marketing', '/services/ads',
   ];
   const plain = redirects.filter((r) => !r.has);
   const match = (path) => plain.find((r) => new RegExp(`^${r.source.replace(/\./g, '\\.').replace(/:[a-z]+\+?/g, '[^/]+')}$`).test(path));

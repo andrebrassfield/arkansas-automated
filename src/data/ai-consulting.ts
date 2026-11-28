@@ -53,7 +53,7 @@ export function aiFaqs(region: AiRegion) {
   return [
     {
       q: `What does AI consulting cost for a small business in ${region.name}?`,
-      a: "Ours is on the page. The Phone Test is free. The Front Door Setup is from $1,500 one time, Front Door Monthly is from $497 a month with no contract, and Ads are $3,000 a month flat, offered only once a shop scores 80 or higher. You get the setup price in writing before any work starts.",
+      a: "Ours is on the page. The Phone Test is free. The Front Door Setup is from $1,500 one time, and Front Door Monthly is from $497 a month with no contract. You get the setup price in writing before any work starts.",
     },
     {
       q: "Do I have to sit through a discovery call first?",
