@@ -42,4 +42,4 @@ Scout reads. `agy` writes in `~/Code/_worktrees/arkansas-automated/<slug>` on `a
 
 ## Done gate
 
-`npm test` exits 0. A draft PR is not a merge.
+`npm run build && npm test` exits 0. The tests read `dist/`. A draft PR is not a merge.
