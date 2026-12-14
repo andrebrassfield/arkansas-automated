@@ -1,0 +1,40 @@
+name: Agent task
+description: Five-field brief for a scout or agy pass
+title: "[agent] "
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: One sentence. Outcome and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: paths
+    attributes:
+      label: Paths
+      description: Absolute path for every input, the working directory, and every output file.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Hard guardrails, out of scope, and GO boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: return_format
+    attributes:
+      label: Return format
+      description: The exact reply plus artifact receipts (path, size, commit, or URL).
+    validations:
+      required: true
+  - type: textarea
+    id: zero_history
+    attributes:
+      label: Zero-history
+      description: This packet is the entire context.
+      value: "This packet is the entire context. Do not assume prior chat."
+    validations:
+      required: true
