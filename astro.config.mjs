@@ -33,7 +33,10 @@ export default defineConfig({
         }
         // Reset 2026-11-16: every page was rewritten around the Phone Test.
         // Bump this date when a page's substance changes, not on every build.
-        item.lastmod = new Date("2026-11-16");
+        item.lastmod =
+          url.pathname === "/who-sets-up-ai-agents-fort-smith"
+            ? new Date("2026-12-15")
+            : new Date("2026-11-16");
         return item;
       },
     }),

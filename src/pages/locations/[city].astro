@@ -70,6 +70,7 @@ const description = `We call your ${c.name} shop day and night, fill out your fo
           <ul class="loc-rubric">{rubric.map((r) => <li><strong>{r.name}</strong> <span>{r.points} pts</span><p>{r.why}</p></li>)}</ul>
           <p><a class="text-link" href="/phone-test">See all checks ↗</a></p>
           <p style="margin-top:0.6rem">Looking for AI consulting in {c.name}? <a class="text-link" href={aiHref}>See what we set up and what it costs ↗</a></p>
+          {isHome && <p style="margin-top:0.6rem">Looking for local AI agents in Fort Smith? <a class="text-link" href="/who-sets-up-ai-agents-fort-smith">Who sets up AI agents for businesses in Fort Smith, Arkansas ↗</a></p>}
         </div>
         <div id="start"><PhoneTestForm formId={`city-${c.slug}-form`} placement={`city-${c.slug}`} heading={`Phone Test for your ${c.name} shop`} compact /></div>
       </div>

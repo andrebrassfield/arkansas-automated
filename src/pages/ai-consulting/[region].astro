@@ -152,6 +152,7 @@ const schema = {
           {towns.map((c) => <a class="city-card" href={`/locations/${c.slug}`}><span class="prop-name">{c.name}</span><span class="city-cta">Phone Test in {c.name} ↗</span></a>)}
         </div>
         <p style="margin-top:1rem">Also serving <a class="text-link" href={`/ai-consulting/${other.slug}`}>{other.name}</a>.</p>
+        {r.slug === "river-valley" && <p style="margin-top:0.6rem">Looking for local AI agent setup? <a class="text-link" href="/who-sets-up-ai-agents-fort-smith">Who sets up AI agents for businesses in Fort Smith, Arkansas ↗</a></p>}
 
         <h2 class="heading-lg measure">Questions owners ask</h2>
         {faqs.map((f) => (
