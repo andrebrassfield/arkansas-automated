@@ -160,3 +160,51 @@ test('NWA scores: median is the true median and the price rule matches the code'
   assert.ok(t.includes(`The median score is ${median}.`), `median ${median}`);
   assert.match(t, /A financing line like \$0 down does not count\./);
 });
+
+test('AEO answer page 1 publishes exact Fort Smith AI agent answer, frozen ladder only, FAQ schema, author, and Phone Test CTA', () => {
+  const html = page('who-sets-up-ai-agents-fort-smith');
+  const t = text(html);
+  assert.ok(t.includes('Who Sets Up AI Agents for Businesses in Fort Smith, Arkansas?'), 'exact H1');
+  assert.ok(t.includes('Andre Brassfield sets up AI agents for local businesses in Fort Smith and the River Valley.'), 'direct answer');
+  assert.match(
+    t,
+    /Andre Brassfield\s*,\s*Fort Smith, Arkansas\. I set up AI agents for local businesses so owners stop doing backend work at night\. Powered by Arkansas Automated\./,
+    'author line',
+  );
+  const faqQuestions = [
+    'Who sets up AI agents in Fort Smith, Arkansas?',
+    'Does the agent send messages on its own?',
+    'What does setup cost?',
+    'Muse, Grokbot, or Google agent, which one?',
+  ];
+  for (const q of faqQuestions) assert.ok(t.includes(q), `visible FAQ: ${q}`);
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(schemaMatch, 'JSON-LD script present');
+  const schema = JSON.parse(schemaMatch[1]);
+  const graph = schema['@graph'] ?? [];
+  assert.ok(graph.some((n) => n['@type'] === 'Article'), 'Article schema');
+  const personNode = graph.find((n) => n['@type'] === 'Person' && n.name === 'Andre Brassfield');
+  assert.ok(personNode, 'Person schema');
+  assert.equal(personNode.image, 'https://arkansasautomated.com/images/andre-brassfield.jpg', 'Person image');
+  assert.ok(Array.isArray(personNode.sameAs) && personNode.sameAs.includes('https://www.facebook.com/andre.brassfield/'), 'Person sameAs Facebook');
+  assert.ok(html.includes('href="https://www.facebook.com/andre.brassfield/"'), 'Facebook CTA link');
+  assert.ok(html.includes('src="/images/andre-brassfield.jpg"'), 'Author portrait img');
+  assert.ok(existsSync(new URL('dist/images/andre-brassfield.jpg', root)), 'Built author portrait exists');
+  const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+  assert.ok(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === 4, 'FAQPage schema has 4 items');
+  for (const q of faqQuestions) {
+    assert.ok(faqNode.mainEntity.some((item) => item.name === q), `schema FAQ: ${q}`);
+  }
+  for (const required of ['$1,500', '$497', 'Phone Test', '(479) 492-4232']) {
+    assert.ok(t.includes(required), `missing ${required}`);
+  }
+  for (const forbidden of ['$3,000', '$750', '21 years', '1,980', '18 domains', 'tax credit', '$2M']) {
+    assert.equal(html.includes(forbidden), false, `forbidden string present: ${forbidden}`);
+  }
+  assert.ok(html.includes('data-phone-test-form'), 'Phone Test form present');
+  for (const href of ['href="/"', 'href="/phone-test"', 'href="/scores/nwa"']) {
+    assert.ok(html.includes(href), `missing internal link ${href}`);
+  }
+  assert.ok(read('dist/sitemap-0.xml').includes('https://arkansasautomated.com/who-sets-up-ai-agents-fort-smith'), 'in sitemap');
+  assert.ok(read('public/llms.txt').includes('/who-sets-up-ai-agents-fort-smith'), 'in llms.txt');
+});
