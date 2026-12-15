@@ -183,7 +183,13 @@ test('AEO answer page 1 publishes exact Fort Smith AI agent answer, frozen ladde
   const schema = JSON.parse(schemaMatch[1]);
   const graph = schema['@graph'] ?? [];
   assert.ok(graph.some((n) => n['@type'] === 'Article'), 'Article schema');
-  assert.ok(graph.some((n) => n['@type'] === 'Person' && n.name === 'Andre Brassfield'), 'Person schema');
+  const personNode = graph.find((n) => n['@type'] === 'Person' && n.name === 'Andre Brassfield');
+  assert.ok(personNode, 'Person schema');
+  assert.equal(personNode.image, 'https://arkansasautomated.com/images/andre-brassfield.jpg', 'Person image');
+  assert.ok(Array.isArray(personNode.sameAs) && personNode.sameAs.includes('https://www.facebook.com/andre.brassfield/'), 'Person sameAs Facebook');
+  assert.ok(html.includes('href="https://www.facebook.com/andre.brassfield/"'), 'Facebook CTA link');
+  assert.ok(html.includes('src="/images/andre-brassfield.jpg"'), 'Author portrait img');
+  assert.ok(existsSync(new URL('dist/images/andre-brassfield.jpg', root)), 'Built author portrait exists');
   const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
   assert.ok(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === 4, 'FAQPage schema has 4 items');
   for (const q of faqQuestions) {

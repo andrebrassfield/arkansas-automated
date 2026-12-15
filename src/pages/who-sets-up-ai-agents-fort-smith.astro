@@ -17,6 +17,8 @@ const path = "/who-sets-up-ai-agents-fort-smith";
 const pageUrl = `${site}${path}`;
 const datePublished = "2026-12-15";
 const dateModified = "2026-12-15";
+const facebookUrl = "https://www.facebook.com/andre.brassfield/";
+const authorImage = "/images/andre-brassfield.jpg";
 
 const title = "Who Sets Up AI Agents for Businesses in Fort Smith, Arkansas? | Arkansas Automated";
 const description =
@@ -85,7 +87,9 @@ const schema = {
       name: "Andre Brassfield",
       jobTitle: "Founder",
       description: authorBio,
+      image: `${site}${authorImage}`,
       url: `${site}/about`,
+      sameAs: [facebookUrl],
       homeLocation: { "@type": "Place", name: "Fort Smith, Arkansas" },
       worksFor: { "@id": `${site}/#organization` },
     },
@@ -184,7 +188,8 @@ const schema = {
 
         <div class="next-step">
           <p>
-            Message Andre Brassfield on Facebook, or start with the{" "}
+            <a class="text-link" href={facebookUrl} rel="noopener noreferrer" target="_blank">Message Andre Brassfield on Facebook</a>,
+            or start with the{" "}
             <a class="text-link" href="/phone-test">free Phone Test</a> at{" "}
             <a class="text-link" href="/">arkansasautomated.com</a>. Phone{" "}
             <a class="text-link" href={AA_PUBLIC_PHONE_HREF}>{AA_PUBLIC_PHONE_DISPLAY}</a>.
@@ -202,12 +207,22 @@ const schema = {
         </nav>
 
         <aside class="author-box" aria-label="About the author">
-          <p>
-            <strong><a class="text-link" href="/about#andre-brassfield">Andre Brassfield</a></strong>, Fort Smith,
-            Arkansas. I set up AI agents for local businesses so owners stop doing backend work at night. Powered by
-            Arkansas Automated.
-          </p>
-          <p class="fine-print">Last updated December 15, 2026.</p>
+          <img
+            class="author-avatar"
+            src={authorImage}
+            alt="Andre Brassfield, founder of Arkansas Automated"
+            width="72"
+            height="72"
+            loading="lazy"
+          />
+          <div>
+            <p>
+              <strong><a class="text-link" href="/about#andre-brassfield">Andre Brassfield</a></strong>, Fort Smith,
+              Arkansas. I set up AI agents for local businesses so owners stop doing backend work at night. Powered by
+              Arkansas Automated.
+            </p>
+            <p class="fine-print">Last updated December 15, 2026.</p>
+          </div>
         </aside>
       </article>
     </section>
@@ -241,11 +256,22 @@ const schema = {
     margin-top: 1.5rem;
   }
   .author-box {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
     margin-top: 2.25rem;
     padding: 1.35rem 1.5rem;
     background: var(--bg-primary);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
+  }
+  .author-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
   }
   .author-box p:first-child {
     margin-top: 0;
