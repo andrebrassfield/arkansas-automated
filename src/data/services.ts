@@ -3,9 +3,12 @@
  * pages, llms.txt and pricing.md all read from here or must match it.
  *
  * Reset 2026-11-16: Arkansas Automated sells the Phone Test, the Front Door
- * Setup, Front Door Monthly, Dead Estimate Revival and Ads. Voice agents,
+ * Setup, Front Door Monthly and Dead Estimate Revival. Voice agents,
  * answering plans, booking software and custom builds are retired; their old
  * URLs redirect in vercel.json.
+ *
+ * 2026-11-28: the $3,000/mo Ads offer is retired under the Scoreboard plan.
+ * /marketing and /services/ads redirect to /services.
  *
  * Copy rules: plain, operator voice, no em or en dashes, no claim without a
  * source. Prices marked "from" are the floor Dre quotes on calls.
@@ -16,7 +19,7 @@ export interface Service {
   slug: string;
   /** Short label for cards and the eyebrow. */
   price: string;
-  /** The rung on the ladder, 1 to 4, or 0 for add-ons. */
+  /** The rung on the ladder, 1 to 3, or 0 for add-ons. */
   rung: number;
   tagline: string;
   /** 40-80 word direct answer block (ai-seo extractable structure). */
@@ -127,36 +130,9 @@ export const services: Service[] = [
     faqs: [
       { q: "Is there a contract?", a: "No. Month to month. The monthly Phone Test is how you know it is still working." },
       { q: "What if I want to leave?", a: "Your phone number, your Google listing, your reviews and your customer list stay yours. We hand over the texts and settings we built." },
-      { q: "Do you run ads in this plan?", a: "No. Ads are a separate plan, and we only run them after your front door scores 80 or higher." },
+      { q: "Do you run ads?", a: "No. We do not sell ads management. If you run ads yourself, fix the front door first, so the calls they buy get answered." },
     ],
     cta: { label: "Start with the free Phone Test", href: PHONE_TEST_PATH },
-  },
-  {
-    name: "Ads",
-    slug: "ads",
-    price: "$3,000/mo flat",
-    rung: 4,
-    tagline:
-      "Meta and Google ads in your own accounts, flat fee, 0% markup. Only after your Phone Test scores 80 or higher.",
-    answer:
-      "Arkansas Automated Marketing runs Meta and Google ads in your own ad accounts for a flat $3,000 a month with 0% markup on ad spend. We only take an ads client after the front door scores 80 or higher on the Phone Test, because paying for calls that go to voicemail wastes the budget.",
-    includes: [
-      "Meta and Google ads in your accounts; the accounts stay yours",
-      "Flat $3,000 a month, 0% markup on your ad spend",
-      "Ads pointed at your service area and the jobs you want",
-      "Calls and forms tracked to the ad that drove them",
-      "Gated: your Phone Test score must be 80 or higher first",
-    ],
-    process: [
-      { h: "Phone Test 80+", p: "If the front door is leaking, we fix that first. Ads into voicemail burn money." },
-      { h: "Offer and access", p: "We lock the offer, build the creative and work inside your Meta and Google accounts." },
-      { h: "Run and report", p: "Ads live in your service area, with calls and forms counted." },
-    ],
-    faqs: [
-      { q: "Why won't you run my ads right away?", a: "Because ads only buy calls and clicks. If the calls go to voicemail and the forms wait a day, the ads take the blame for a front door problem." },
-      { q: "Who owns the ad accounts?", a: "You do. We work inside your Meta Business Manager and Google Ads accounts." },
-    ],
-    cta: { label: "See the ads plan", href: "/marketing" },
   },
   {
     name: "Dead Estimate Revival",

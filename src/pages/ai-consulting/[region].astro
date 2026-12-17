@@ -24,7 +24,7 @@ const towns = r.citySlugs.map((s) => cities.find((c) => c.slug === s)).filter(Bo
 const other = aiRegions.find((x) => x.slug !== r.slug)!;
 const faqs = aiFaqs(r);
 const ladder = services.filter((s) => s.rung > 0).sort((a, b) => a.rung - b.rung);
-const hrefFor = (slug: string) => (slug === "phone-test" ? "/phone-test" : slug === "ads" ? "/marketing" : `/services/${slug}`);
+const hrefFor = (slug: string) => (slug === "phone-test" ? "/phone-test" : `/services/${slug}`);
 
 const title = `AI Consulting for ${r.short} Small Businesses, Prices Published | Arkansas Automated`;
 const description = `AI consulting for ${r.name} home service businesses that starts with a measurement, not a sales call. Free Phone Test scored out of 100, then setup from $1,500 and monthly from $497.`;
@@ -112,8 +112,8 @@ const schema = {
         </ul>
         <p>
           And what we will tell you not to buy yet: an AI voice answering your customers, a chatbot on a site nobody
-          visits, or ad spend pointed at a phone that rings out. We do not run ads for a shop until its Phone Test
-          score is 80 or higher.
+          visits, or ad spend pointed at a phone that rings out. Fix the front door before you buy
+          ads, or the ads pay for calls nobody answers.
         </p>
 
         <h2 class="heading-lg measure">What it costs</h2>

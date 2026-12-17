@@ -33,7 +33,6 @@ export const SERVICE_TYPES = [
   "Review request automation",
   "Google Business Profile management",
   "Landing pages for home service businesses",
-  "Meta and Google ads management",
 ];
 
 function originOf(site: string): string {

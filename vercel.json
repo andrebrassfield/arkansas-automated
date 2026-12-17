@@ -16,6 +16,21 @@
   ],
   "redirects": [
     {
+      "source": "/marketing",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/marketing/:path+",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/ads",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
       "source": "/workshop",
       "destination": "/services",
       "permanent": true
